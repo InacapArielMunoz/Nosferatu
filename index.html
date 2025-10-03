@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosferatu - Terror Cinematográfico</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Creepster&family=Nosifer&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0a0a 50%, #2a0a0a 100%);
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            transition: background 0.15s ease;
+        }
+
+        .fog {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(128, 128, 128, 0.1) 0%, transparent 30%),
+                radial-gradient(circle at 80% 20%, rgba(139, 0, 139, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.06) 0%, transparent 50%);
+            animation: fogMove 20s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes fogMove {
+            0%, 100% { 
+                transform: translateX(0) scale(1);
+                opacity: 0.3;
+            }
+            25% { 
+                transform: translateX(20px) scale(1.1);
+                opacity: 0.5;
+            }
+            50% { 
+                transform: translateX(-10px) scale(0.9);
+                opacity: 0.4;
+            }
+            75% { 
+                transform: translateX(15px) scale(1.05);
+                opacity: 0.6;
+            }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .title {
+            font-family: 'Nosifer', cursive;
+            font-size: 4rem;
+            color: #C0C0C0;
+            text-shadow: 
+                0 0 10px #C0C0C0,
+                0 0 20px #C0C0C0,
+                0 0 30px #C0C0C0,
+                0 0 40px #808080,
+                2px 2px 0px #000000;
+            margin-bottom: 10px;
+            animation: nosferatuGlow 4s ease-in-out infinite alternate;
+            cursor: pointer;
+        }
+
+        @keyframes nosferatuGlow {
+            from {
+                text-shadow: 
+                    0 0 10px #C0C0C0,
+                    0 0 20px #C0C0C0,
+                    0 0 30px #C0C0C0,
+                    0 0 40px #808080,
+                    2px 2px 0px #000000;
+            }
+            to {
+                text-shadow: 
+                    0 0 20px #C0C0C0,
+                    0 0 30px #C0C0C0,
+                    0 0 40px #C0C0C0,
+                    0 0 50px #808080,
+                    0 0 60px #000000,
+                    4px 4px 0px #333333;
+            }
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #D3D3D3;
+            font-style: italic;
+        }
+
+        .movie-poster {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .transylvania-scene {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 20px;
+            min-height: 120px;
+            position: relative;
+        }
+
+        .nosferatu-icon {
+            font-size: 7rem;
+            animation: vampireRise 10s ease-in-out infinite;
+            filter: drop-shadow(0 0 25px rgba(192, 192, 192, 0.7));
+        }
+
+        .castle-icon {
+            font-size: 5rem;
+            animation: castleGloom 8s ease-in-out infinite;
+            color: #696969;
+        }
+
+        .bat-icon {
+            font-size: 3rem;
+            animation: batFly 6s ease-in-out infinite;
+            color: #2F2F2F;
+        }
+
+        .bat-icon:nth-child(1) {
+            animation-delay: 0s;
+            transform: translateY(-20px);
+        }
+
+        .bat-icon:nth-child(4) {
+            animation-delay: 3s;
+            transform: translateY(-30px);
+        }
+
+        @keyframes vampireRise {
+            0%, 100% { 
+                transform: scale(1) rotate(0deg);
+                opacity: 0.9;
+            }
+            25% { 
+                transform: scale(1.1) rotate(-1deg);
+                opacity: 1;
+            }
+            50% { 
+                transform: scale(1.05) rotate(0deg);
+                opacity: 0.95;
+            }
+            75% { 
+                transform: scale(1.15) rotate(1deg);
+                opacity: 1;
+                filter: drop-shadow(0 0 35px rgba(128, 128, 128, 0.8));
+            }
+        }
+
+        @keyframes castleGloom {
+            0%, 100% {
+                color: #696969;
+                filter: drop-shadow(0 0 10px #696969);
+            }
+            50% {
+                color: #2F2F2F;
+                filter: drop-shadow(0 0 20px #2F2F2F);
+            }
+        }
+
+        @keyframes batFly {
+            0%, 100% { 
+                transform: translateX(0) translateY(-20px) rotate(0deg);
+                opacity: 0.8;
+            }
+            25% { 
+                transform: translateX(15px) translateY(-35px) rotate(5deg);
+                opacity: 1;
+            }
+            50% { 
+                transform: translateX(-10px) translateY(-25px) rotate(-3deg);
+                opacity: 0.9;
+            }
+            75% { 
+                transform: translateX(20px) translateY(-40px) rotate(8deg);
+                opacity: 1;
+            }
+        }
+
+        .warning-text {
+            font-family: 'Creepster', cursive;
+            font-size: 1.2rem;
+            color: #C0C0C0;
+            margin-top: 15px;
+            animation: vampireWhisper 7s ease-in-out infinite;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        @keyframes vampireWhisper {
+            0%, 100% {
+                opacity: 0.7;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.03);
+                color: #8B008B;
+                text-shadow: 0 0 15px #8B008B;
+            }
+        }
+
+        @keyframes silentPulse {
+            0%, 100% {
+                border-color: #C0C0C0;
+                box-shadow: 0 0 15px rgba(192, 192, 192, 0.3);
+            }
+            50% {
+                border-color: #808080;
+                box-shadow: 0 0 25px rgba(128, 128, 128, 0.5);
+            }
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid #444;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: left;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: #C0C0C0;
+            box-shadow: 
+                0 10px 30px rgba(192, 192, 192, 0.3),
+                0 0 20px rgba(192, 192, 192, 0.2);
+        }
+
+        .info-card h3 {
+            color: #C0C0C0;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-card p {
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .info-card ul {
+            color: #ccc;
+            line-height: 1.6;
+            margin-left: 20px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .synopsis {
+            background: rgba(192, 192, 192, 0.1);
+            border: 2px solid #C0C0C0;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .synopsis h3 {
+            color: #C0C0C0;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .synopsis p {
+            color: #ccc;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .murnau-note {
+            background: rgba(255, 215, 0, 0.15);
+            border: 2px solid #DAA520;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .murnau-note h4 {
+            color: #FFD700;
+            margin-bottom: 10px;
+        }
+
+        .murnau-note p {
+            color: #ccc;
+        }
+
+        .classic-note {
+            background: rgba(139, 0, 139, 0.2);
+            border: 2px solid #8B008B;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .classic-note h4 {
+            color: #DA70D6;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .classic-note p {
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+
+        .curiosities {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px dashed #666;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            color: #ccc;
+            margin-bottom: 30px;
+        }
+
+        .curiosities h4 {
+            color: #C0C0C0;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .footer {
+            text-align: center;
+            color: #adacac;
+            font-size: 0.95rem;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .stars {
+            color: #C0C0C0;
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .info-card {
+                padding: 20px;
+            }
+
+            .transylvania-scene {
+                flex-wrap: wrap;
+                gap: 15px;
+                min-height: auto;
+            }
+
+            .nosferatu-icon {
+                font-size: 5.5rem;
+            }
+
+            .castle-icon {
+                font-size: 4rem;
+            }
+
+            .bat-icon {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="fog"></div>
+    
+    <div class="container">
+        <header class="header">
+            <h1 class="title">NOSFERATU</h1>
+            <p class="subtitle">Una Sinfonía del Horror (1922)</p>
+        </header>
+
+        <div class="movie-poster">
+            <div class="transylvania-scene">
+                <span class="bat-icon">🦇</span>
+                <span class="castle-icon">🏰</span>
+                <span class="nosferatu-icon">🧛</span>
+                <span class="bat-icon">🦇</span>
+            </div>
+            <div class="warning-text">"Eine Symphonie des Grauens"</div>
+        </div>
+
+        <div class="synopsis">
+            <h3>🎬 Sinopsis</h3>
+            <p>
+                Thomas Hutter viaja a Transilvania para cerrar un negocio inmobiliario con el misterioso Conde Orlok. Durante su estancia en el siniestro castillo, Hutter descubre que Orlok es un vampiro ancestral con planes de mudarse a su ciudad natal, Wisborg. Mientras Hutter queda atrapado en el castillo, Orlok viaja por mar hacia Alemania, llevando consigo ratas infectadas y una plaga mortal. Solo el sacrificio de una mujer pura puede detener al demonio de la noche.
+            </p>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>📽️ Información Técnica</h3>
+                <p><strong>Director:</strong> F.W. Murnau</p>
+                <p><strong>Año:</strong> 1922</p>
+                <p><strong>Duración:</strong> 94 minutos</p>
+                <p><strong>Género:</strong> Terror gótico/Cine mudo</p>
+                <p><strong>País:</strong> Alemania</p>
+                <div class="rating">
+                    <strong>Calificación:</strong>
+                    <span class="stars">★★★★★</span>
+                    <span>7.9/10 IMDb</span>
+                </div>
+                <div class="murnau-note">
+                    <h4>🎬 Obra Maestra de Murnau</h4>
+                    <p>F.W. Murnau creó una de las películas más influyentes del cine de terror y del expresionismo alemán</p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h3>🎭 Reparto Principal</h3>
+                <ul>
+                    <li><strong>Max Schreck</strong> - Conde Orlok/Nosferatu</li>
+                    <li><strong>Gustav von Wangenheim</strong> - Thomas Hutter</li>
+                    <li><strong>Greta Schröder</strong> - Ellen Hutter</li>
+                    <li><strong>Alexander Granach</strong> - Knock</li>
+                    <li><strong>Georg H. Schnell</strong> - Harding</li>
+                    <li><strong>Ruth Landshoff</strong> - Annie Harding</li>
+                </ul>
+                <div class="classic-note">
+                    <h4>🎭 Max Schreck Icónico</h4>
+                    <p>La interpretación de Max Schreck como Nosferatu se convirtió en la imagen definitiva del vampiro cinematográfico</p>
+                </div>
+            </div>
+
+            <div class="info-card full-width">
+                <h3>🔍 Legado del Expresionismo Alemán</h3>
+                <p>
+                    "Nosferatu" representa la cúspide del expresionismo alemán en el cine, utilizando sombras dramáticas, ángulos distorsionados y una atmósfera gótica para crear terror psicológico. Murnau empleó técnicas revolucionarias como la fotografía en negativo y efectos ópticos innovadores para representar el mundo sobrenatural. La película estableció muchas convenciones del cine de vampiros que perduran hasta hoy.
+                </p>
+                <p>
+                    <strong>Influencia cultural:</strong> A pesar de ser casi destruida por demandas legales de la viuda de Bram Stoker, la película sobrevivió y se convirtió en un clásico del cine mundial. Ha inspirado innumerables adaptaciones y homenajes, incluyendo el remake de Werner Herzog en 1979.
+                </p>
+            </div>
+        </div>
+
+        <div class="curiosities">
+            <h4>🎃 Datos Curiosos</h4>
+            <p>
+                • Los nombres fueron cambiados por problemas de derechos: Drácula se convirtió en Orlok, Mina en Ellen<br>
+                • Max Schreck era un actor de teatro relativamente desconocido antes de esta película<br>
+                • Las escenas diurnas de Nosferatu fueron filmadas con filtros especiales para simular luz solar mortal<br>
+                • La película casi se perdió para siempre debido a una orden judicial de destrucción<br>
+                • Murnau murió en un accidente automovilístico solo 9 años después del estreno<br>
+                • La técnica de "stop-motion" se usó para hacer que Nosferatu apareciera y desapareciera<br>
+                • Es considerada la primera gran película de vampiros de la historia del cine<br>
+                • En 2015 se descubrió una copia completa que se creía perdida
+            </p>
+        </div>
+
+        <footer class="footer">
+            <p>🎃 Halloween <script>document.write(new Date().getFullYear())</script>. Biblioteca y área académica. 🎃</p>
+            <p>El terror clásico nunca muere... como Nosferatu 🧛🦇</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelector('.title').addEventListener('click', () => {
+                const title = document.querySelector('.title');
+                title.style.animation = 'none';
+                setTimeout(() => {
+                    title.style.animation = 'nosferatuGlow 4s ease-in-out infinite alternate';
+                }, 100);
+            });
+
+            document.querySelectorAll('.info-card').forEach(card => {
+                card.addEventListener('touchstart', () => {
+                    card.style.transform = 'translateY(-3px) scale(1.01)';
+                    card.style.borderColor = '#C0C0C0';
+                });
+                
+                card.addEventListener('touchend', () => {
+                    setTimeout(() => {
+                        card.style.transform = 'translateY(0) scale(1)';
+                        card.style.borderColor = '#444';
+                    }, 150);
+                });
+            });
+
+            const nosferatuIcon = document.querySelector('.nosferatu-icon');
+            setInterval(() => {
+                if (Math.random() > 0.88) {
+                    nosferatuIcon.style.transform = 'scale(1.4) rotate(5deg)';
+                    nosferatuIcon.style.filter = 'drop-shadow(0 0 40px rgba(128, 128, 128, 1))';
+                    setTimeout(() => {
+                        nosferatuIcon.style.transform = 'scale(1) rotate(0deg)';
+                        nosferatuIcon.style.filter = 'drop-shadow(0 0 25px rgba(192, 192, 192, 0.7))';
+                    }, 1000);
+                }
+            }, 6000);
+
+            const bats = document.querySelectorAll('.bat-icon');
+            bats.forEach((bat, index) => {
+                setInterval(() => {
+                    if (Math.random() > 0.85) {
+                        const randomX = (Math.random() - 0.5) * 50;
+                        const randomY = (Math.random() - 0.5) * 30;
+                        bat.style.transform = `translateX(${randomX}px) translateY(${randomY - 25}px) rotate(${randomX/3}deg) scale(1.2)`;
+                        bat.style.color = '#000000';
+                        setTimeout(() => {
+                            bat.style.transform = `translateX(0) translateY(-${20 + index * 10}px) rotate(0deg) scale(1)`;
+                            bat.style.color = '#2F2F2F';
+                        }, 800);
+                    }
+                }, 4000 + (index * 2500));
+            });
+
+            const castleIcon = document.querySelector('.castle-icon');
+            setInterval(() => {
+                if (Math.random() > 0.9) {
+                    castleIcon.style.color = '#000000';
+                    castleIcon.style.filter = 'drop-shadow(0 0 30px #000000)';
+                    setTimeout(() => {
+                        castleIcon.style.color = '#696969';
+                        castleIcon.style.filter = 'drop-shadow(0 0 10px #696969)';
+                    }, 1200);
+                }
+            }, 5000);
+
+            setInterval(() => {
+                if (Math.random() > 0.92) {
+                    const body = document.body;
+                    body.style.filter = 'sepia(0.3) contrast(1.2)';
+                    setTimeout(() => {
+                        body.style.filter = 'none';
+                    }, 100);
+                    setTimeout(() => {
+                        body.style.filter = 'sepia(0.3) contrast(1.2)';
+                        setTimeout(() => {
+                            body.style.filter = 'none';
+                        }, 100);
+                    }, 200);
+                }
+            }, 8000);
+
+            const warningText = document.querySelector('.warning-text');
+            setInterval(() => {
+                if (Math.random() > 0.9) {
+                    warningText.style.fontSize = '1.4rem';
+                    warningText.style.color = '#8B008B';
+                    warningText.style.textShadow = '0 0 20px #8B008B';
+                    setTimeout(() => {
+                        warningText.style.fontSize = '1.2rem';
+                        warningText.style.color = '#C0C0C0';
+                        warningText.style.textShadow = 'none';
+                    }, 700);
+                }
+            }, 7000);
+
+            nosferatuIcon.addEventListener('mouseenter', () => {
+                bats.forEach((bat, index) => {
+                    bat.style.transform = `translateX(${index === 0 ? '-30px' : '30px'}) translateY(-40px) scale(1.3)`;
+                    bat.style.color = '#000000';
+                });
+                castleIcon.style.color = '#000000';
+                castleIcon.style.filter = 'drop-shadow(0 0 25px #000000)';
+                document.body.style.background = 'linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 50%, #0a0a0a 100%)';
+            });
+
+            nosferatuIcon.addEventListener('mouseleave', () => {
+                bats.forEach((bat, index) => {
+                    bat.style.transform = `translateX(0) translateY(-${20 + index * 10}px) scale(1)`;
+                    bat.style.color = '#2F2F2F';
+                });
+                castleIcon.style.color = '#696969';
+                castleIcon.style.filter = 'drop-shadow(0 0 10px #696969)';
+                document.body.style.background = 'linear-gradient(135deg, #0a0a0a 0%, #1a0a0a 50%, #2a0a0a 100%)';
+            });
+
+            setInterval(() => {
+                if (Math.random() > 0.94) {
+                    document.body.style.background = 'linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #000000 100%)';
+                    setTimeout(() => {
+                        document.body.style.background = 'linear-gradient(135deg, #0a0a0a 0%, #1a0a0a 50%, #2a0a0a 100%)';
+                    }, 1500);
+                }
+            }, 10000);
+        });
+    </script>
+</body>
+</html>
